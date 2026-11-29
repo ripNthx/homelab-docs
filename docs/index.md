@@ -14,11 +14,11 @@ Bienvenue sur la documentation technique de mon infrastructure auto-hébergée. 
 graph TD
     Internet((Internet / WAN)) -->|Aucun port ouvert| Box[Routeur FAI - Livebox 7]
     Box -->|LAN Domestique| Switch[Switch 2.5 GbE]
-    Switch --> NAS[UGREEN NASync DXP2800<br/>UGOS Pro + Docker]
-    Switch --> Proxmox[Noeud Proxmox VE<br/>Supervision & Tests]
-    Switch --> ClientsLAN[Postes Clients & Famille<br/>SMB / DNS]
-    
-    subgraph Overlay VPN Zero Trust [Tailscale / NetBird]
+    Switch --> NAS[UGREEN NASync DXP2800 - UGOS Pro + Docker]
+    Switch --> Proxmox[Noeud Proxmox VE - Supervision & Tests]
+    Switch --> ClientsLAN[Postes Clients & Famille - SMB / DNS]
+
+    subgraph OverlayVPN[Overlay VPN Zero Trust - Tailscale / NetBird]
         Admin[Poste Admin / Mobile] -.->|Tunnel WireGuard Chiffré| NAS
         Admin -.->|Tunnel WireGuard Chiffré| Proxmox
     end
