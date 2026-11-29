@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
+  base: '/homelab-docs/',
   title: 'Nthx // Homelab',
   description: 'Architecture réseau, self-hosting et durcissement sécurité',
   lang: 'fr-FR',
