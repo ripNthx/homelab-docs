@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "Homelab // Phase 1"
   text: "Prototypage Proxmox VE & Zero Trust"
-  tagline: "Documentation complète de la première infrastructure serveur sur matériel de récupération (HP ProDesk 400 G1 SFF) : virtualisation LXC, contournement réseau Wi-Fi NAT, durcissement Livebox 7 et réseau maillé Tailscale."
+  tagline: "Documentation complète de la première infrastructure serveur sur matériel de récupération (HP ProDesk 400 G1 SFF) : virtualisation LXC, contournement réseau Wi-Fi NAT, durcissement routeur et réseau maillé Tailscale."
   actions:
     - theme: brand
       text: "Matériel & Proxmox VE"
