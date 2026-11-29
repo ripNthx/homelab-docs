@@ -16,7 +16,7 @@ hero:
 features:
   - title: "Serveur de Récupération (Haswell)"
     details: "Analyse de l'architecture HP ProDesk 400 G1 SFF, limites d'Intel Quick Sync Haswell et contraintes de fonctionnement 24h/24 sur disque unique."
-  - title: "Contournement Wi-Fi IEEE 802.11"
+  - title: "Contournement Wi-Fi"
     details: "Résolution de l'impossibilité du pontage Linux natif sur Wi-Fi via pont interne isolé (vmbr0), routage IP et masquerading iptables."
   - title: "Périmètre Zero Trust & Tailscale"
     details: "Zéro port ouvert sur la Livebox 7, bail DHCP statique, tunnel WireGuard sur sous-réseau CGNAT (100.64.0.0/10) et ACL strictes."
