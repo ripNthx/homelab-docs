@@ -5,10 +5,10 @@
 La phase de découverte a été bâtie sur un poste professionnel reconditionné au format **Small Form Factor (SFF)**, récupéré et reconfiguré en serveur d'expérimentation.
 
 ### Architecture Matérielle
-* **Processeur :** Architecture **Intel Core de 4e génération (Haswell)** (socket LGA 1150, gravure 22 nm, TDP 65W à 84W selon modèle).
-* **Chipset :** **Intel H81 Express** (limité à 2 ports SATA III 6 Gb/s, contrôleur USB 3.0 natif, lignes PCIe 2.0 depuis le PCH et un port PCIe 3.0 x16 depuis le CPU).
+* **Processeur :** Architecture **Intel Core de 4e génération (Haswell)** (socket LGA 1150, TDP 65W à 84W selon modèle).
+* **Chipset :** **Intel H81 Express** (limité à 2 ports SATA III 6 Gb/s).
 * **Mémoire vive :** DDR3 non-ECC (2 emplacements DIMM, maximum 16 Go à 1600 MHz).
-* **Interface réseau :** Contrôleur Ethernet Gigabit intégré (Realtek RTL8111G) complété par une carte réseau sans-fil PCIe double bande (IEEE 802.11n/ac) en raison de l'éloignement physique du routeur FAI.
+* **Interface réseau :** Contrôleur Ethernet Gigabit intégré, forcé d'utiliser une carte réseau sans-fil PCIe double bande en raison de l'éloignement physique du routeur.
 * **Stockage :** Configuration mixte sans contrôleur RAID matériel : un SSD SATA de 128 Go (hyperviseur et conteneurs) et un disque dur mécanique SATA de 250 Go (volumes médias et sauvegardes locales).
 * **Alimentation :** Bloc propriétaire format SFF (240W, rendement standard).
 
