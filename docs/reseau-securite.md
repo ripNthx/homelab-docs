@@ -1,6 +1,6 @@
 # Contournement Wi-Fi & Sécurité Zero Trust
 
-## 1. Contrainte Technique IEEE 802.11 et Pontage Linux
+## 1. Contrainte Technique et Pontage Linux
 
 Dans une architecture Proxmox VE classique connectée en Ethernet, les conteneurs LXC sont rattachés à un pont Linux (`vmbr0`) lié directement à la carte réseau physique (`eno1`), permettant à chaque conteneur d'obtenir sa propre adresse IP sur le réseau local via DHCP.
 
