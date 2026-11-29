@@ -15,22 +15,6 @@ Le contournement L2 pur nécessiterait le mode **4 adresses WDS (*Wireless Distr
 ### Solution Architecturale : Pont Interne Isolé + NAT (`MASQUERADE`)
 L'hôte Proxmox agit comme un routeur NAT pour un sous-réseau virtuel privé (`10.10.10.0/24`) porté par un pont interne (`vmbr0`) sans interface physique esclave.
 
-```mermaid
-sequenceDiagram
-    participant LXC as Conteneur LXC (10.10.10.102)
-    participant VMBR as Pont vmbr0 (10.10.10.1)
-    participant IPT as Noyau Linux (ip_forward + iptables)
-    participant WIFI as Interface Wi-Fi (192.168.1.50)
-    participant LB7 as Livebox 7 (192.168.1.1)
-
-    LXC->>VMBR: Paquet IP Src: 10.10.10.102 -> Dst: 1.1.1.1
-    VMBR->>IPT: Transmission table FORWARD
-    IPT->>WIFI: SNAT MASQUERADE (Src réécrite en 192.168.1.50)
-    WIFI->>LB7: Trame 802.11 valide (MAC_WIFI authentifiée)
-    LB7-->>WIFI: Réponse Dst: 192.168.1.50
-    IPT-->>LXC: Dé-NAT automatique -> Dst: 10.10.10.102
-```
-
 ---
 
 ## 2. Configuration Complète du Réseau (`/etc/network/interfaces`)
