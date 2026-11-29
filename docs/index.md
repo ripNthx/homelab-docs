@@ -28,8 +28,4 @@ features:
 
 Cette première itération a permis de valider l'ensemble de la chaîne logicielle d'administration système, de cloisonnement réseau et d'auto-hébergement à coût matériel nul, avant d'investir dans une plateforme dédiée.
 
-## Architecture Globale de la Phase 1
-
-Cette première itération a permis de valider l'ensemble de la chaîne logicielle d'administration système, de cloisonnement réseau et d'auto-hébergement à coût matériel nul, avant d'investir dans une plateforme dédiée.
-
 ![Architecture Globale Phase 1](/architecture-phase1.jpg)
