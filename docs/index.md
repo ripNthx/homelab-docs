@@ -28,22 +28,8 @@ features:
 
 Cette première itération a permis de valider l'ensemble de la chaîne logicielle d'administration système, de cloisonnement réseau et d'auto-hébergement à coût matériel nul, avant d'investir dans une plateforme dédiée.
 
-```mermaid
-graph TD
-    WAN((Internet / WAN)) -->|0 port ouvert / UPnP désactivé| LB7[Livebox 7 - Passerelle FAI]
-    LB7 -->|Liaison Wi-Fi 802.11ac<br/>Bail DHCP Statique 192.168.1.x| WIFI[Interface Wi-Fi Hôte<br/>wlpXs0 + wpa_supplicant]
-    
-    subgraph PROXMOX [Hôte Proxmox VE — HP ProDesk 400 G1 SFF]
-        WIFI <-->|Routage IP + MASQUERADE NAT| VMBR0[Pont Interne Isolé vmbr0<br/>10.10.10.1/24]
-        VMBR0 --- CT101[LXC 101 : Tailscale Subnet Router / Exit]
-        VMBR0 --- CT102[LXC 102 : AdGuard Home DNS]
-        VMBR0 --- CT103[LXC 103 : Jellyfin Media Server]
-        VMBR0 --- CT104[LXC 104 : Nextcloud + MariaDB + Redis]
-        VMBR0 --- CT105[LXC 105 : CouchDB LiveSync + Homarr]
-    end
+## Architecture Globale de la Phase 1
 
-    subgraph TAILNET [Overlay Mesh VPN — Tailscale 100.64.0.0/10]
-        ADMIN[Postes Clients Admin<br/>PC Fixe / Laptop / Mobile] -.->|Tunnel WireGuard Chiffré| CT101
-        ADMIN -.->|SSH Ed25519 & Web UI 8006| PROXMOX
-    end
-```
+Cette première itération a permis de valider l'ensemble de la chaîne logicielle d'administration système, de cloisonnement réseau et d'auto-hébergement à coût matériel nul, avant d'investir dans une plateforme dédiée.
+
+![Architecture Globale Phase 1](/architecture-phase1.jpg)
