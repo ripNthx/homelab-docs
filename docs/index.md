@@ -19,7 +19,7 @@ features:
   - title: "Contournement Wi-Fi"
     details: "Résolution de l'impossibilité du pontage Linux natif sur Wi-Fi via pont interne isolé (vmbr0), routage IP et masquerading iptables."
   - title: "Périmètre Zero Trust & Tailscale"
-    details: "Zéro port ouvert sur la Livebox 7, bail DHCP statique, tunnel WireGuard sur sous-réseau CGNAT (100.64.0.0/10) et ACL strictes."
+    details: "Zéro port ouvert sur le routeur, bail DHCP statique, tunnel WireGuard sur sous-réseau CGNAT (100.64.0.0/10) et ACL strictes."
   - title: "Services & Bilan de Phase 1"
     details: "Déploiement et dépannage d'AdGuard Home, Jellyfin, Nextcloud, Obsidian LiveSync et Homarr avant transition matérielle."
 ---
