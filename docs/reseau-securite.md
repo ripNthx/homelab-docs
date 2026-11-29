@@ -74,7 +74,7 @@ iface vmbr0 inet static
 
 ---
 
-## 3. Durcissement Périmétrique sur la Livebox 7
+## 3. Durcissement Périmétrique sur le routeur
 
 L'exposition directe d'un serveur domestique sur Internet via redirection de ports présente un risque élevé (scan automatisé permanent des ports SSH, HTTP/S et interfaces d'administration). La politique suivante a été appliquée dès le premier jour :
 
