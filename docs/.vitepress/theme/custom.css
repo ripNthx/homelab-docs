@@ -1,5 +1,5 @@
 :root {
-  
+  --vp-c-brand-soft: rgba(168, 85, 247, .14);
 }
 
 .dark {
@@ -11,7 +11,7 @@
   --vp-c-divider: #27272a;
   --vp-c-gutter: #18181b;
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #c084fc 20%, #38bdf8 80%);
+  --vp-home-hero-name-background: #0B2C87;
 }
 
 .VPFeature {
