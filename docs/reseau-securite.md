@@ -7,8 +7,8 @@ Dans une architecture Proxmox VE classique connectée en Ethernet, les conteneur
 **Pourquoi cela échoue sur une interface Wi-Fi cliente :**
 La norme **IEEE 802.11** utilise par défaut un en-tête de trame à **3 adresses MAC** (`Receiver Address / BSSID`, `Transmitter Address / Source`, et `Destination Address`). Lorsqu'un hôte Linux tente de ponter une interface Wi-Fi en mode *Station* (client) avec un pont virtuel :
 1. Le conteneur LXC émet une trame Ethernet avec sa propre adresse MAC source virtuelle (`MAC_LXC`).
-2. La carte Wi-Fi de l'hôte Proxmox est associée au point d'accès (Livebox 7) uniquement avec sa propre adresse MAC matérielle (`MAC_WIFI`).
-3. La Livebox 7 rejette toute trame provenant d'une adresse MAC non authentifiée sur l'association radio, ou le pilote Wi-Fi réécrit l'adresse source, rendant impossibles les résolutions ARP et l'attribution DHCP des conteneurs.
+2. La carte Wi-Fi de l'hôte Proxmox est associée au point d'accès (Routeur) uniquement avec sa propre adresse MAC matérielle (`MAC_WIFI`).
+3. Le routeur rejette toute trame provenant d'une adresse MAC non authentifiée sur l'association radio, ou le pilote Wi-Fi réécrit l'adresse source, rendant impossibles les résolutions ARP et l'attribution DHCP des conteneurs.
 
 Le contournement L2 pur nécessiterait le mode **4 adresses WDS (*Wireless Distribution System*)**, non supporté par les box grand public.
 
@@ -65,7 +65,7 @@ L'exposition directe d'un serveur domestique sur Internet via redirection de por
 * **Zéro règle NAT/PAT entrante :** Aucun port TCP ou UDP n'est ouvert ou redirigé depuis le WAN vers l'hôte Proxmox.
 * **Désactivation de l'UPnP IGD :** Empêche toute application ou conteneur d'ouvrir dynamiquement des ports sur le routeur sans validation explicite.
 * **Niveau de pare-feu Livebox :** Maintenu sur le profil *Moyen/Élevé* bloquant tout trafic entrant non sollicité depuis Internet.
-* **Bail DHCP statique :** Réservation d'une adresse IPv4 fixe (`192.168.1.50`) associée à l'adresse MAC de l'interface Wi-Fi du serveur dans l'interface d'administration de la Livebox 7.
+* **Bail DHCP statique :** Réservation d'une adresse IPv4 fixe (`192.168.1.50`) associée à l'adresse MAC de l'interface Wi-Fi du serveur dans l'interface d'administration du routeur.
 
 ---
 
@@ -75,7 +75,7 @@ Pour administrer l'hyperviseur et accéder aux services depuis l'extérieur sans
 
 ### Mécanismes Techniques Déployés
 * **Adressage Overlay CGNAT (`100.64.0.0/10`) :** Chaque nœud reçoit une adresse IP virtuelle stable au sein de la plage RFC 6598 (ex. `100.x.y.z`), totalement routable entre pairs autorisés indépendamment du réseau physique sous-jacent.
-* **Traversée NAT (STUN & Relais DERP) :** Tailscale établit des tunnels UDP directs point-à-point en traversant le NAT de la Livebox 7 via découverte **STUN** et *UDP hole punching*. En cas de pare-feu restrictif (ex. réseau lycée ou 4G), le trafic chiffré de bout en bout bascule automatiquement sur les relais **DERP** (*Designated Encrypted Relay for Packets*).
+* **Traversée NAT (STUN & Relais DERP) :** Tailscale établit des tunnels UDP directs point-à-point en traversant le NAT de le routeur via découverte **STUN** et *UDP hole punching*. En cas de pare-feu restrictif (ex. réseau lycée ou 4G), le trafic chiffré de bout en bout bascule automatiquement sur les relais **DERP** (*Designated Encrypted Relay for Packets*).
 * **MagicDNS :** Résolution automatique des noms d'hôtes internes sur le tailnet (ex. `https://proxmox.<tailnet>.ts.net:8006`) sans exposer d'enregistrement DNS public.
 * **Subnet Router :** Le conteneur LXC dédié (`CT101`) annonce la route `10.10.10.0/24` (`--advertise-routes=10.10.10.0/24`), permettant d'atteindre l'ensemble des conteneurs LXC via leur adresse IP privée interne.
 
